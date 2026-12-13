@@ -40,17 +40,38 @@
       filter.value && coefs ? `Weighted average: ${(total / coefs).toFixed(2)} / 20` : '';
   }
 
-  form.addEventListener('submit', e => {
+  
+form.addEventListener('submit', e => {
     e.preventDefault();
+
     const data = Object.fromEntries(new FormData(form));
     data.value = Number(data.value);
-    // One grade per student and course: saving again updates it
-    const old = DB.get('grades').find(g => g.studentId === data.studentId && g.courseId === data.courseId);
+
+    // Validate student and course selection
+    if (!DB.get('students').some(s => s.id === data.studentId))
+        return showMessage('Please select a valid student.');
+
+    if (!DB.get('courses').some(c => c.id === data.courseId))
+        return showMessage('Please select a valid course.');
+
+    // Validate grade range
+    if (!Number.isFinite(data.value) || data.value < 0 || data.value > 20)
+        return showMessage('Grade must be between 0 and 20.');
+
+    // One grade per student and course
+    // Saving again updates the existing grade
+    const old = DB.get('grades').find(
+        g => g.studentId === data.studentId &&
+             g.courseId === data.courseId
+    );
+
     DB.save('grades', { ...data, id: old?.id });
+
     form.elements.value.value = '';
-    showMessage('Grade saved.', true);
+    showMessage('Grade saved successfully.', true);
     renderAll();
-  });
+});
+
   filter.addEventListener('change', render);
   renderers.push(render);
 })();
