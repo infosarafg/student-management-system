@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside>
+    <p class="brand">Student Management<small>University registrar</small></p>
+    <nav>
+      <button data-tab="students" class="active">Students <span id="count-students"></span></button>
+      <button data-tab="courses">Courses <span id="count-courses"></span></button>
+      <button data-tab="grades">Grades <span id="count-grades"></span></button>
+    </nav>
+  </aside>
+
+  <main>
+    <p id="message" role="status"></p>
+
+    <section id="students" class="tab active">
+      <h1>Students</h1>
+      <form id="student-form" class="card">
+        <input type="hidden" name="id">
+        <label>Registration number<input name="matricule" required></label>
+        <label>Full name<input name="name" required></label>
+        <label>Email<input name="email" type="email" required></label>
+        <div class="actions"><button type="submit">Save student</button><button type="reset" class="secondary">Clear</button></div>
+      </form>
+      <div class="card">
+        <input id="search" type="search" placeholder="Search by name, number or email" aria-label="Search students">
+        <div class="table-wrap"><table><thead><tr><th>Number</th><th>Name</th><th>Email</th><th>Actions</th></tr></thead><tbody id="student-list"></tbody></table><p class="empty">No students to show. Add one above or clear the search.</p></div>
+      </div>
+    </section>
+
+    <section id="courses" class="tab">
+      <h1>Courses</h1>
+      <form id="course-form" class="card">
+        <input type="hidden" name="id">
+        <label>Course code<input name="code" required></label>
+        <label>Title<input name="title" required></label>
+        <label>Coefficient<input name="coefficient" type="number" min="1" max="10" required></label>
+        <div class="actions"><button type="submit">Save course</button><button type="reset" class="secondary">Clear</button></div>
+      </form>
+      <div class="card">
+        <div class="table-wrap"><table><thead><tr><th>Code</th><th>Title</th><th>Coefficient</th><th>Actions</th></tr></thead><tbody id="course-list"></tbody></table><p class="empty">No courses yet. Add the first one above.</p></div>
+      </div>
+    </section>
+
+    <section id="grades" class="tab">
+      <h1>Grades</h1>
+      <form id="grade-form" class="card">
+        <label>Student<select name="studentId" required></select></label>
+        <label>Course<select name="courseId" required></select></label>
+        <label>Grade out of 20<input name="value" type="number" min="0" max="20" step="0.25" required></label>
+        <div class="actions"><button type="submit">Save grade</button></div>
+      </form>
+      <div class="card">
+        <select id="grade-filter" aria-label="Show grades for"></select>
+        <p id="average"></p>
+        <div class="table-wrap"><table><thead><tr><th>Student</th><th>Course</th><th>Grade</th><th>Actions</th></tr></thead><tbody id="grade-list"></tbody></table><p class="empty">No grades to show. Add a student and a course, then enter a grade.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/students.js"></script>
+  <script src="js/courses.js"></script>
+  <script src="js/grades.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
