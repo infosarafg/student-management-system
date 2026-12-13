@@ -32,8 +32,13 @@
     data.matricule = data.matricule.trim();
     data.name = data.name.trim();
     if (!data.matricule || !data.name) return showMessage('Fill in all fields.');
-    if (DB.get('students').some(s => s.matricule === data.matricule && s.id !== data.id))
-      return showMessage('This registration number already exists.');
+    const students = DB.get('students');
+
+if (students.some(s => s.matricule === data.matricule && s.id !== data.id))
+  return showMessage('This registration number already exists.');
+
+if (students.some(s => s.email.toLowerCase() === data.email.toLowerCase() && s.id !== data.id))
+  return showMessage('This email already exists.');
     DB.save('students', data);
     showMessage('Student saved.', true);
     form.reset();
